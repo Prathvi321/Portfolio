@@ -402,7 +402,7 @@ const TechnicalProwess = () => {
                         <video
                           src={project.media[0].url}
                           className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
-                          preload="auto"
+                          preload="metadata"
                           muted
                           loop
                           autoPlay
@@ -412,7 +412,7 @@ const TechnicalProwess = () => {
                         <img
                           src={project.media[0].url}
                           className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
-                          loading="eager"
+                          loading="lazy"
                           decoding="async"
                           alt={project.title}
                         />
