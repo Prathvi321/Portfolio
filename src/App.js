@@ -1,15 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Home from './components/Home';
-import AboutMe from './components/AboutMe';
 import TechnicalProwess from './components/TechnicalProwess';
 import LeetCodeProfile from './components/LeetCodeProfile';
 import CreativeCorner from './components/CreativeCorner';
 import LeadershipCommunication from './components/LeadershipCommunication';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import ParticleBackground from './components/ParticleBackground';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Gallery from './components/Gallery';
+import { preloadPortfolioAssets } from './utils/preloadAssets';
 
 function App() {
   const [activeSection, setActiveSection] = useState('home');
@@ -20,8 +21,12 @@ function App() {
   };
 
   useEffect(() => {
+    preloadPortfolioAssets();
+  }, []);
+
+  useEffect(() => {
     const handleScroll = () => {
-      const sections = ['home', 'about-me', 'technical-prowess', 'leetcode', 'creative-corner', 'leadership-communication', 'contact'];
+      const sections = ['home', 'technical-prowess', 'leetcode', 'creative-corner', 'leadership-communication', 'contact'];
       let currentActive = 'home';
       for (let i = sections.length - 1; i >= 0; i--) {
         const section = document.getElementById(sections[i]);
@@ -46,22 +51,23 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={
-          <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-200 text-gray-900 font-inter antialiased">
+          <div className="relative min-h-screen bg-black text-slate-100 font-inter antialiased selection:bg-blue-500/30 selection:text-white">
+            <ParticleBackground />
 
+            <div className="relative z-10">
+              <Navbar navigateTo={navigateTo} activeSection={activeSection} />
 
-            <Navbar navigateTo={navigateTo} activeSection={activeSection} />
+              <main className="pt-20">
+                <Home navigateTo={navigateTo} />
+                <TechnicalProwess />
+                <LeetCodeProfile />
+                <CreativeCorner />
+                <LeadershipCommunication />
+                <Contact />
+              </main>
 
-            <main className="pt-20">
-              <Home navigateTo={navigateTo} />
-              <AboutMe />
-              <TechnicalProwess />
-              <LeetCodeProfile />
-              <CreativeCorner />
-              <LeadershipCommunication />
-              <Contact />
-            </main>
-
-            <Footer />
+              <Footer />
+            </div>
           </div>
         } />
         <Route path="/gallery" element={<Gallery />} />

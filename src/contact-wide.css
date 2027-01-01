@@ -1,0 +1,239 @@
+/*
+  Contact section for the existing Netlify form.
+  Load after Tailwind and use class="contact-wide w-full max-w-none"
+  on the outer div. Keep both groups of fields in their original order.
+*/
+.contact-wide, .contact-wide * { box-sizing: border-box; }
+
+.contact-wide {
+  color-scheme: dark;
+  --contact-bg: rgba(8, 10, 16, 0.78);
+  --contact-surface: #111216;
+  --contact-blue: #275be3;
+  --contact-ink: #f6f7fb;
+  --contact-muted: #b9bdc9;
+  --contact-edge: rgba(255, 255, 255, 0.18);
+  --contact-focus: #87afff;
+  --contact-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1080 236' preserveAspectRatio='xMinYMax meet' fill='none'%3E %3Cdefs%3E %3ClinearGradient id='g' x1='330' y1='45' x2='410' y2='165' gradientUnits='userSpaceOnUse'%3E %3Cstop stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%23c0d8ff'/%3E %3C/linearGradient%3E %3ClinearGradient id='b' x1='365' y1='135' x2='414' y2='46' gradientUnits='userSpaceOnUse'%3E %3Cstop stop-color='%23779af6'/%3E%3Cstop offset='1' stop-color='%23b1d1ff'/%3E %3C/linearGradient%3E %3C/defs%3E %3Cpath d='M-20 193C53 134 144 195 202 144C244 108 206 73 170 104C100 165 244 238 336 126' stroke='%238bb1ff' stroke-opacity='.91' stroke-linecap='round' stroke-width='2.3' stroke-dasharray='5 9'/%3E %3Cg transform='translate%28-14 -9%29'%3E %3Cpath d='M315 96 458 36 422 166 375 127 352 148 344 109Z' fill='%2307183e' opacity='.27' transform='translate%282 11%29'/%3E %3Cpath d='M305 96 458 36 345 110Z' fill='%23fff'/%3E %3Cpath d='M345 110 458 36 353 151Z' fill='url%28%23b%29'/%3E %3Cpath d='M353 151 366 118 386 130Z' fill='%23547ade'/%3E %3Cpath d='M366 118 458 36 424 166Z' fill='url%28%23g%29'/%3E %3Cpath d='M366 118 458 36 422 162' stroke='%23fff' stroke-width='1.2' stroke-linejoin='round'/%3E %3C/g%3E %3Cg fill='%23aacbff'%3E%3Cpath d='M294 23Q295 34 305 35Q295 36 294 47Q293 36 283 35Q293 34 294 23M454 154Q455 161 461 162Q455 163 454 170Q453 163 447 162Q453 161 454 154M72 97Q73 106 81 107Q73 108 72 117Q71 108 63 107Q71 106 72 97'/%3E%3Ccircle cx='261' cy='105' r='2.4'/%3E%3Ccircle cx='375' cy='189' r='2.8'/%3E%3Ccircle cx='35' cy='136' r='2'/%3E%3C/g%3E %3C/svg%3E");
+  container: contact / inline-size;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: 47% minmax(0, 1fr);
+  grid-template-rows: max-content 1fr auto;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: clamp(1rem, 2vw, 1.75rem);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  background:
+    radial-gradient(ellipse 50% 76% at 32% 78%, rgb(61 110 255 / 17%), transparent 100%),
+    radial-gradient(ellipse 60% 105% at 18% 105%, rgb(28 53 127 / 17%), transparent 95%),
+    var(--contact-bg);
+  color: var(--contact-ink);
+  isolation: isolate;
+  overflow: hidden;
+  box-shadow: 0 18px 54px -22px rgb(0 0 0 / 60%), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  font-family: inherit;
+}
+
+.contact-wide::before {
+  content: "";
+  grid-area: 1 / 1 / 3 / -1;
+  pointer-events: none;
+  z-index: -1;
+  align-self: end;
+  width: 100%;
+  height: min(22cqi, 27rem);
+  background: var(--contact-art) left bottom / 100% 100% no-repeat;
+}
+.contact-wide > h2,
+.contact-wide > p {
+  z-index: 1;
+  text-align: left;
+  padding: 0;
+  margin: 0;
+  color: white;
+  overflow-wrap: anywhere;
+}
+.contact-wide > h2 {
+  grid-area: 1 / 1 / 2 / -1;
+  margin: clamp(1.35rem, 5cqi, 2.75rem) clamp(1.25rem, 5cqi, 2.75rem) 0;
+  max-width: 15ch;
+  font-size: clamp(2rem, 6cqi, 3rem);
+  font-weight: 800;
+  letter-spacing: -.047em;
+  line-height: 1.09;
+  text-wrap: balance;
+}
+.contact-wide > p {
+  grid-area: 2 / 1 / 3 / -1;
+  margin: 1rem clamp(1.25rem, 5cqi, 2.75rem) calc(22cqi + .65rem);
+  max-width: 42ch;
+  color: var(--contact-muted);
+  font-size: 1rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.contact-wide form[name="contact"] {
+  grid-area: 3 / 1 / 4 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.2rem;
+  min-width: 0;
+  padding: clamp(1.25rem, 5cqi, 2.75rem);
+  margin: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.contact-wide form > input[type="hidden"],
+.contact-wide form > .hidden { display: none; }
+.contact-wide form > div {
+  display: contents;
+}
+.contact-wide form[name="contact"] > div.space-y-6 > div {
+  margin-block: 0;
+}
+.contact-wide form > div > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  gap: .5rem;
+}
+.contact-wide form > div > div:first-child,
+.contact-wide form > div:last-child > div {
+  grid-column: 1 / -1;
+}
+.contact-wide form label {
+  display: block;
+  margin: 0;
+  color: var(--contact-ink);
+  font-size: .94rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.contact-wide form > div :is(input, textarea) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  margin: 0;
+  padding: .83rem 1rem;
+  border: 1px solid var(--contact-edge);
+  border-radius: .78rem;
+  background-color: rgb(18 20 26 / 78%);
+  color: var(--contact-ink);
+  caret-color: var(--contact-focus);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.45;
+  transition: border-color .16s, box-shadow .16s, background-color .16s;
+}
+.contact-wide form > div input {
+  padding-left: 2.8rem;
+  background-position: .96rem center;
+  background-repeat: no-repeat;
+  background-size: 1.18rem;
+}
+.contact-wide input[name="name"]  { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a8afbf' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='7.5' r='4'/%3E%3Cpath d='M4.5 21v-1.5a5 5 0 0 1 5-5h5a5 5 0 0 1 5 5V21'/%3E%3C/svg%3E"); }
+.contact-wide input[name="email"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a8afbf' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='4.5' width='20' height='15' rx='3'/%3E%3Cpath d='m3 6 9 7 9-7'/%3E%3C/svg%3E"); }
+.contact-wide input[name="phone"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a8afbf' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3H4a2 2 0 0 0-2 2.2A19 19 0 0 0 18.8 22a2 2 0 0 0 2.2-2v-3a2 2 0 0 0-1.65-2l-3-.72a2 2 0 0 0-2 .57L13 16a16 16 0 0 1-5-5l1.16-1.35a2 2 0 0 0 .56-2L9 4.65A2 2 0 0 0 7 3Z'/%3E%3C/svg%3E"); }
+.contact-wide form > div textarea {
+  flex: 1;
+  resize: vertical;
+  min-height: 8rem;
+}
+.contact-wide form > div :is(input, textarea)::placeholder {
+  color: #a0a6b4;
+  opacity: 1;
+}
+.contact-wide form > div :is(input, textarea):hover { border-color: #9098a9; }
+.contact-wide form > div :is(input, textarea):focus {
+  outline: 2px solid transparent;
+  background-color: #131720;
+  border-color: var(--contact-focus);
+  box-shadow: 0 0 0 4px rgb(82 137 255 / 21%);
+}
+.contact-wide form input:-webkit-autofill {
+  -webkit-text-fill-color: var(--contact-ink);
+  -webkit-box-shadow: 0 0 0 1000px var(--contact-surface) inset;
+  padding-left: 2.8rem;
+}
+.contact-wide form input:-webkit-autofill:focus {
+  outline: 2px solid var(--contact-focus);
+  outline-offset: 2px;
+}
+.contact-wide form button[type="submit"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  width: 100%;
+  min-height: 3.25rem;
+  padding: .85rem 1.3rem;
+  background: var(--contact-blue);
+  border: 0;
+  border-radius: .78rem;
+  color: #fff;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.4;
+  box-shadow: 0 5px 14px -6px rgb(36 93 244 / 45%);
+  cursor: pointer;
+  transition: background-color .16s, box-shadow .16s;
+}
+.contact-wide form button[type="submit"]::after {
+  content: "";
+  width: 1.16rem;
+  height: 1.16rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.5 2.5-6.8 19-4.1-8.1-8.1-4.1 19-6.8ZM10.6 13.4 21 3'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.contact-wide form button[type="submit"]:hover { background: #1f4fd0; }
+.contact-wide form button[type="submit"]:focus-visible {
+  outline: 3px solid var(--contact-focus);
+  outline-offset: 3px;
+}
+.contact-wide form button[type="submit"]:disabled { opacity: .6; cursor: wait; }
+
+@container contact (min-width: 34rem) {
+  .contact-wide form[name="contact"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.35rem;
+  }
+}
+@container contact (min-width: 55rem) {
+  .contact-wide > h2 {
+    grid-column: 1;
+    margin: clamp(2rem, 3.8cqi, 4.5rem) clamp(1.8rem, 3.8cqi, 4.5rem) 0;
+    font-size: clamp(2.25rem, 3.85cqi, 4.3rem);
+  }
+  .contact-wide > p {
+    grid-column: 1;
+    margin: 1.25rem clamp(1.8rem, 3.8cqi, 4.5rem) min(22cqi, 27rem);
+    font-size: clamp(1rem, 1.19cqi, 1.16rem);
+  }
+  .contact-wide form[name="contact"] {
+    grid-area: 1 / 2 / 3 / 3;
+    padding: clamp(2rem, 3.8cqi, 4.5rem);
+    padding-inline-start: 2cqi;
+    grid-template-rows: auto auto 1fr auto;
+    gap: clamp(1.25rem, 1.6cqi, 1.75rem);
+  }
+}
+@container contact (min-width: 55rem) and (max-width: 62rem) {
+  .contact-wide form[name="contact"] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-wide, .contact-wide * { animation: none; transition: none; }
+}

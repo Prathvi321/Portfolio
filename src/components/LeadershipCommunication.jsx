@@ -2,99 +2,60 @@ import React from 'react';
 
 const LeadershipCommunication = () => {
   return (
-    <section id="leadership-communication" className="py-24 px-4 bg-gray-100 text-gray-900 min-h-screen">
-      <div className="container mx-auto max-w-7xl">
-        <h2 className="text-5xl font-extrabold text-center text-blue-600 mb-20 animate-fade-in-up">Leading & Connecting: My Impact</h2>
+    <section
+      id="leadership-communication"
+      aria-labelledby="leadership-title"
+      className="bg-transparent px-4 py-16 text-white sm:px-8 lg:px-12 lg:py-24"
+    >
+      <div className="mx-auto w-full max-w-[1700px]">
+        <h2 id="leadership-title" className="mb-8 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+          My <span className="text-blue-400">Impact</span>
+        </h2>
 
-        <div className="mb-20 bg-white p-10 rounded-3xl shadow-xl border border-blue-300 animate-fade-in-left">
-          <h3 className="text-4xl font-bold text-gray-900 mb-8 text-center">Leadership in Action</h3>
-          <div className="space-y-10">
-            <div className="bg-gray-50 p-8 rounded-xl shadow-md border border-blue-200">
-              <h4 className="text-2xl font-semibold text-blue-600 mb-3">Project Lead: University Hackathon Team</h4>
-              <p className="text-gray-700 mb-2">
-                <span className="font-bold">Situation:</span> Led a team of 4 students to develop an
-                innovative smart city solution within a 48-hour hackathon.
-              </p>
-              <p className="text-gray-700 mb-2">
-                <span className="font-bold">Task:</span> Design and implement a prototype that addresses
-                urban traffic congestion using AI and IoT.
-              </p>
-              <p className="text-gray-700 mb-2">
-                <span className="font-bold">Action:</span> Coordinated team roles, managed project
-                timeline, facilitated brainstorming sessions, and ensured seamless integration of
-                components. Mentored junior members on new technologies.
-              </p>
-              <p className="text-gray-700">
-                <span className="font-bold">Result:</span> Our team secured 1st place, praised for our
-                innovative approach and functional prototype. I fostered a collaborative environment,
-                enhancing team productivity and morale.
-              </p>
+        <div className="grid gap-7 lg:grid-cols-2 lg:gap-12">
+          <article className="glass-panel flex flex-col justify-center rounded-2xl border border-blue-400/25 bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,0.24),transparent_75%)] p-6 sm:p-8">
+            <div className="flex items-center justify-between gap-4">
+              <p className="text-4xl font-extrabold tracking-tight text-blue-400 sm:text-5xl">1st place</p>
+              <svg aria-hidden="true" className="h-14 w-14 shrink-0 text-blue-400" viewBox="0 0 56 56" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M15 9h26v11c0 10-6 16-13 16s-13-6-13-16V9ZM15 13H8v4c0 6 4 10 9 10m24-14h7v4c0 6-4 10-9 10M28 36v5c0 4-3 6-8 6h16c-5 0-8-2-8-6" />
+                <path fill="currentColor" stroke="none" d="m28 14 2.4 4.8 5.3.8-3.8 3.7.9 5.3-4.8-2.5-4.8 2.5.9-5.3-3.8-3.7 5.3-.8Z" />
+              </svg>
             </div>
-            <div className="bg-gray-50 p-8 rounded-xl shadow-md border border-blue-200">
-              <h4 className="text-2xl font-semibold text-blue-600 mb-3">Technical Mentor: Coding Club</h4>
-              <p className="text-gray-700 mb-2">
-                <span className="font-bold">Situation:</span> Identified a need for structured guidance
-                among new coding club members struggling with DSA concepts.
-              </p>
-              <p className="text-gray-700 mb-2">
-                <span className="font-bold">Task:</span> Develop and deliver weekly workshops on Python
-                and Data Structures & Algorithms.
-              </p>
-              <p className="text-gray-700 mb-2">
-                <span className="font-bold">Action:</span> Prepared comprehensive lesson plans, conducted
-                interactive coding sessions, and provided one-on-one mentorship, adapting teaching methods
-                to individual learning styles.
-              </p>
-              <p className="text-gray-700">
-                <span className="font-bold">Result:</span> Improved understanding and confidence among
-                mentees, evidenced by increased participation in coding challenges and positive feedback
-                on workshop effectiveness.
-              </p>
-            </div>
-          </div>
-        </div>
+            <h3 className="mt-4 text-xl font-semibold sm:text-2xl">University Hackathon</h3>
+            <p className="mt-2 max-w-[60ch] text-base leading-relaxed text-slate-300">
+              Led a team of four that built a traffic management prototype using AI and IoT in 48 hours.
+            </p>
+          </article>
 
-        <div className="mb-20 bg-white p-10 rounded-3xl shadow-xl border border-blue-300 animate-fade-in-right">
-          <h3 className="text-4xl font-bold text-gray-900 mb-8 text-center">Effective Communication</h3>
-          <div className="space-y-8 text-lg text-gray-700">
-            <p className="flex items-start">
-              <span className="mr-4 text-blue-600 text-3xl">🗣️</span>
-              <span className="flex-1">
-                <span className="font-bold text-gray-900">Public Speaking & Presentations:</span>
-                Regularly present complex technical topics to diverse audiences, from peer groups to
-                faculty, ensuring clarity and engagement. (e.g., "Demystifying Docker" workshop).
-              </span>
-            </p>
-            <p className="flex items-start">
-              <span className="mr-4 text-blue-600 text-3xl">📝</span>
-              <span className="flex-1">
-                <span className="font-bold text-gray-900">Technical Documentation:</span> Excel at
-                creating clear, concise, and comprehensive documentation for software projects, APIs, and
-                system architectures, facilitating seamless collaboration.
-              </span>
-            </p>
-            <p className="flex items-start">
-              <span className="mr-4 text-blue-600 text-3xl">🤝</span>
-              <span className="flex-1">
-                <span className="font-bold text-gray-900">Collaborative Communication:</span> Skilled in
-                fostering open communication within teams, actively listening, providing constructive
-                feedback, and resolving conflicts to achieve shared goals.
-              </span>
-            </p>
-          </div>
-        </div>
+          <div className="glass-panel flex flex-col justify-center rounded-2xl p-6 sm:p-8">
+            <article className="flex items-start gap-4 border-b border-white/[0.15] pb-6">
+              <svg aria-hidden="true" className="mt-1 h-6 w-6 shrink-0 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+                <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+                <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
+                <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+              </svg>
+              <div>
+                <h3 className="text-xl font-semibold">Founder, Sagar Sync</h3>
+                <p className="mt-2 max-w-[60ch] text-base leading-relaxed text-slate-300">
+                  Built a student-led digital agency with friends—pitching local shops and businesses on websites, branding, reels production, and workflow automation.
+                </p>
+              </div>
+            </article>
 
-        <div className="bg-white p-10 rounded-3xl shadow-xl border border-blue-300 animate-fade-in-up">
-          <h3 className="text-4xl font-bold text-gray-900 mb-8 text-center">What Others Say</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-            <div className="bg-gray-50 p-8 rounded-xl shadow-md border border-blue-200 italic text-gray-700">
-              <p className="mb-5 leading-relaxed">"Prathvi's leadership during the hackathon was exceptional. He kept team focused, motivated, and his ability to explain complex ideas made a huge difference. A true team player!"</p>
-              <p className="text-right font-semibold text-blue-600">- Professor Rawat, IGEC Sagar</p>
-            </div>
-            <div className="bg-gray-50 p-8 rounded-xl shadow-md border border-blue-200 italic text-gray-700">
-              <p className="mb-5 leading-relaxed">"His technical communication skills are top-notch. Prathvi can break down the most challenging concepts into easily understandable terms, which is invaluable for any project."</p>
-              <p className="text-right font-semibold text-blue-600">- Pandey Sir, A.P. Computers</p>
-            </div>
+            <article className="flex items-start gap-4 pt-6">
+              <svg aria-hidden="true" className="mt-1 h-6 w-6 shrink-0 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <ellipse cx="12" cy="5" rx="9" ry="3" />
+                <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+                <path d="M3 12a9 3 0 0 0 18 0" />
+              </svg>
+              <div>
+                <h3 className="text-xl font-semibold">Open-Source CAD &amp; Physics Datasets</h3>
+                <p className="mt-2 max-w-[60ch] text-base leading-relaxed text-slate-300">
+                  Created and published the Mechanical Intelligence &amp; Tools CAD Datasets on GitHub and Hugging Face—combining B-Rep geometry, verified kinematics, and material science for AI and robotics.
+                </p>
+              </div>
+            </article>
           </div>
         </div>
       </div>

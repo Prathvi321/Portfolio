@@ -1,0 +1,214 @@
+/* Use after Tailwind. All styles are scoped to this section. */
+#home.pst-hero, #home.pst-hero * { box-sizing: border-box; }
+#home.pst-hero {
+  color: #f8faff;
+  width: 100%;
+  margin: 0;
+  padding: clamp(1.5rem, 4vw, 4.5rem) clamp(1rem, 3.3vw, 3rem);
+  min-height: calc(100svh - 5rem);
+  display: grid;
+  align-items: center;
+  background: transparent;
+}
+#home .pst-fit {
+  container: pst / inline-size;
+  margin-inline: auto;
+  width: 100%;
+  max-width: 100rem;
+  min-width: 0;
+}
+#home .pst-composition {
+  /* The cutout is 459 x 544. Only this one size changes with the viewport. */
+  --photo: min(78cqi, 26rem);
+  --unit: calc(var(--photo) / 459);
+  --grip: calc(219 * var(--unit));
+  --side: calc(142 * var(--unit));
+  --title-space: calc(296 * var(--unit));
+  --pad: clamp(1.2rem, 4.5cqi, 2rem);
+  --flip: -1;
+  --img-left: auto;
+  --img-right: 0px;
+  --title-left: 0.25rem;
+  --title-right: var(--title-space);
+  --inset-left: 0px;
+  --inset-right: 0px;
+  position: relative;
+  isolation: isolate;
+}
+#home[data-portrait="left"] .pst-composition {
+  --flip: 1;
+  --img-left: 0px;
+  --img-right: auto;
+  --title-left: var(--title-space);
+  --title-right: 0.25rem;
+}
+#home .pst-nameplate {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: var(--grip);
+  margin-left: var(--title-left);
+  margin-right: var(--title-right);
+  padding: 1rem 0;
+  gap: clamp(.45rem, 1cqi, 1rem);
+  text-align: left;
+}
+#home .pst-nameplate h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.68rem, 7.4cqi, 3.2rem);
+  line-height: 1.06;
+  letter-spacing: -.045em;
+  font-weight: 800;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+#home .pst-role {
+  margin: 0;
+  color: #74b4ff;
+  font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: clamp(.94rem, 4.1cqi, 1.4rem);
+  font-weight: 500;
+  line-height: 1.35;
+  min-height: 1.35em;
+  overflow-wrap: anywhere;
+}
+#home .pst-role .blinking-cursor { animation: pst-blink 1.05s steps(1, end) infinite; }
+@keyframes pst-blink { 50% { opacity: 0; } }
+
+/* All vertical positions are measured from the top of the actual card. */
+#home .pst-hold { position: relative; isolation: isolate; }
+#home .pst-hold > .pst-photo {
+  position: absolute;
+  display: block;
+  top: calc(0px - var(--grip));
+  left: var(--img-left);
+  right: var(--img-right);
+  width: var(--photo);
+  height: auto;
+  max-width: none;
+  aspect-ratio: 459 / 544;
+  transform: scaleX(var(--flip));
+  transform-origin: center;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+  user-select: none;
+}
+#home .pst-hold > .pst-body { z-index: 1; }
+/* Only the gripping fingers, in the original image coordinates, come forward.
+   Everything else, including the shirt, belt and hip, stays behind the card. */
+#home .pst-hold > .pst-fingers {
+  z-index: 3;
+  clip-path: polygon(68.7% 39.7%, 80.6% 39.7%, 80.6% 40.5%, 79.3% 40.75%, 79.3% 45.2%, 68.7% 45.2%);
+}
+#home .pst-panel {
+  position: relative;
+  z-index: 2;
+  margin: 0 var(--inset-right) 0 var(--inset-left);
+  padding: calc(var(--pad) + 0.5rem) var(--pad) var(--pad);
+  border: 1px solid #343b47;
+  border-radius: clamp(.9rem, 3.8cqi, 1.35rem);
+  /* The final layer is opaque so no part of the hip can show through. */
+  background: linear-gradient(118deg, #141820, #0d1016 58%, #0b0d12);
+  box-shadow: inset 0 1px 0 #ffffff09, 0 20px 54px -22px #000b;
+  text-align: left;
+}
+#home .pst-panel p { margin: 0; }
+#home .pst-panel .pst-lead {
+  color: #ecf1fb;
+  font-size: clamp(1.04rem, 1.39cqi, 1.32rem);
+  line-height: 1.45;
+  letter-spacing: -.014em;
+  font-weight: 600;
+  margin-bottom: 1em;
+  padding-bottom: .9em;
+  border-bottom: 1px solid #ffffff1a;
+}
+#home .pst-bio {
+  display: grid;
+  gap: .78em;
+  font-size: clamp(1rem, 1.15cqi, 1.15rem);
+  line-height: 1.58;
+  color: #c8d0dd;
+  overflow-wrap: anywhere;
+}
+#home .pst-bio strong { color: #7bb6ff; font-weight: 600; }
+#home .pst-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .9rem;
+  margin-top: clamp(1.3rem, 1.9cqi, 1.9rem);
+}
+#home .pst-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 12rem;
+  min-height: 3rem;
+  padding: .77rem 1.7rem;
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1.4;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  background: #ffffff09;
+  border: 1px solid #ffffff38;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color .16s, border-color .16s;
+}
+#home .pst-actions button:first-child {
+  background: #225ce7;
+  border-color: #3976fc;
+  box-shadow: 0 4px 22px #2058eb33;
+}
+#home .pst-actions button:hover { background: #ffffff17; border-color: #7cb3ff; }
+#home .pst-actions button:first-child:hover { background: #174dcb; }
+#home .pst-actions button:focus-visible { outline: 3px solid #85bfff; outline-offset: 4px; }
+
+@container pst (min-width: 30rem) {
+  #home .pst-actions button { flex: 0 1 auto; }
+}
+@container pst (max-width: 34rem) {
+  #home .pst-role { min-height: 2.7em; }
+}
+/* Wider layouts reveal the lower body beside the panel. */
+@container pst (min-width: 51rem) {
+  #home .pst-composition {
+    --photo: clamp(28rem, calc(16rem + 19cqi), 37rem);
+    --pad: clamp(1.65rem, 2.65cqi, 2.75rem);
+    --inset-right: var(--side);
+    --title-left: var(--pad);
+    --title-right: var(--title-space);
+  }
+  #home[data-portrait="left"] .pst-composition {
+    --inset-left: var(--side);
+    --inset-right: 0px;
+    --title-left: var(--title-space);
+    --title-right: var(--pad);
+  }
+  #home .pst-nameplate { padding-block: 1.5rem; }
+  #home .pst-nameplate h1 { font-size: clamp(2.55rem, 5.05cqi, 5.1rem); }
+  #home .pst-role { font-size: clamp(1.34rem, 2.04cqi, 2.06rem); }
+  #home .pst-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(310 * var(--unit));
+    padding-block: clamp(1.6rem, 2.1cqi, 2.2rem);
+    border-radius: calc(17 * var(--unit));
+  }
+  #home .pst-hold > .pst-body {
+    clip-path: polygon(0 0, 100% 0, 100% 46%, 31.5% 46%, 31.5% 100%, 0 100%);
+    -webkit-mask-image: linear-gradient(black 88%, transparent 97.3%);
+    mask-image: linear-gradient(black 88%, transparent 97.3%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #home .pst-role .blinking-cursor { animation: none; }
+  #home .pst-actions button { transition: none; }
+}

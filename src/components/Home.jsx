@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import ParticleBackground from './ParticleBackground';
+import '../hero.css';
 
 const Home = ({ navigateTo }) => {
   const [currentTaglineIndex, setCurrentTaglineIndex] = useState(0);
@@ -39,33 +39,68 @@ const Home = ({ navigateTo }) => {
   }, [currentText, isDeleting, typingSpeed, currentTaglineIndex, taglines]);
 
   return (
-    <section id="home" className="relative h-screen flex items-center justify-center text-center overflow-hidden p-4">
-      <ParticleBackground />
-
-      <div className="relative z-10 max-w-5xl mx-auto px-6 py-12 bg-white bg-opacity-70 rounded-3xl shadow-2xl border border-blue-300 backdrop-blur-sm">
-        <h1 className="text-6xl md:text-8xl font-extrabold text-gray-900 leading-tight mb-6 animate-fade-in-up">
-          Prathvi Singh Thakur
-        </h1>
-        <p className="text-2xl md:text-4xl text-blue-600 font-mono mb-10 h-10">
-          <span className="typewriter-text">{currentText}</span>
-          <span className="blinking-cursor">_</span>
-        </p>
-        <p className="text-lg md:text-xl text-gray-700 mb-12 max-w-2xl mx-auto animate-fade-in-up delay-300">
-          Crafting innovative solutions across diverse domains, from code to canvas.
-        </p>
-        <div className="flex flex-col sm:flex-row justify-center space-y-5 sm:space-y-0 sm:space-x-8 animate-fade-in-up delay-500">
-          <button
-            onClick={() => navigateTo('technical-prowess')}
-            className="px-10 py-4 bg-blue-600 text-white font-semibold rounded-full shadow-lg hover:bg-blue-700 transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50 text-lg"
-          >
-            Explore My Work
-          </button>
-          <button
-            onClick={() => navigateTo('contact')}
-            className="px-10 py-4 bg-transparent border-2 border-blue-600 text-blue-600 font-semibold rounded-full shadow-lg hover:bg-blue-600 hover:text-white transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50 text-lg"
-          >
-            Get in Touch
-          </button>
+    <section id="home" className="pst-hero" data-portrait="left" aria-labelledby="pst-name">
+      <div className="pst-fit">
+        <div className="pst-composition">
+          <header className="pst-nameplate">
+            <h1 id="pst-name">Prathvi Singh Thakur</h1>
+            <p className="pst-role">
+              <span className="typewriter-text">{currentText}</span>
+              <span className="blinking-cursor" aria-hidden="true">_</span>
+            </p>
+          </header>
+          <div className="pst-hold">
+            <img
+              className="pst-photo pst-body"
+              src="/assets/profile/about-me.webp"
+              alt="Prathvi Singh Thakur"
+              width="459"
+              height="544"
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
+            />
+            <div className="pst-panel">
+              <p className="pst-lead">
+                Crafting innovative solutions across diverse domains, from code to canvas.
+              </p>
+              <div className="pst-bio">
+                <p>
+                  As a B.Tech (Information Technology) graduate from <strong>RGPV Bhopal</strong>,
+                  complemented by a DCA from <strong>Makhanlal Chaturvedi University</strong>,
+                  and a foundational education from <strong>Kendriya Vidyalaya Sagar</strong>,
+                  my journey has been defined by a relentless pursuit of knowledge.
+                </p>
+                <p>
+                  My core technical interests span across <strong>Python with deep DSA expertise</strong>,
+                  robust <strong>Web Development</strong>, efficient <strong>DevOps</strong>,
+                  cutting-edge <strong>AI/ML</strong>, and immersive <strong>Game Development</strong>.
+                </p>
+                <p>
+                  My technical acumen is further amplified by strong <strong>communication skills</strong>{' '}
+                  and proven <strong>leadership abilities</strong>.
+                </p>
+              </div>
+              <nav className="pst-actions" aria-label="Portfolio links">
+                <button type="button" onClick={() => navigateTo('technical-prowess')}>
+                  Explore My Work
+                </button>
+                <button type="button" onClick={() => navigateTo('contact')}>
+                  Get in Touch
+                </button>
+              </nav>
+            </div>
+            <img
+              className="pst-photo pst-fingers"
+              src="/assets/profile/about-me.webp"
+              alt=""
+              aria-hidden="true"
+              width="459"
+              height="544"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
         </div>
       </div>
     </section>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <clipPath id="x-slash">
+      <path d="M211.207 25h-24.249l-61.813 71.962 11.127 15.277zM101.404 124.602 23.755 215h24.249l64.195-74.735z" />
+    </clipPath>
+    <clipPath id="x-backslash">
+      <path clip-rule="evenodd" d="M216.211 215 85.957 25H24.833l130.331 190zM77.951 40.274l109.315 159.452h-24.173L53.778 40.274z" />
+    </clipPath>
+  </defs>
+  <g opacity="0.2" fill="#FFFFFF">
+    <path d="M211.207 25h-24.249l-61.813 71.962 11.127 15.277zM101.404 124.602 23.755 215h24.249l64.195-74.735z" />
+    <path d="M216.211 215 85.957 25H24.833l130.331 190zM77.951 40.274l109.315 159.452h-24.173L53.778 40.274z" fill-rule="evenodd" />
+  </g>
+  <g clip-path="url(#x-slash)">
+    <rect fill="#FFFFFF" height="200" width="200" x="20" y="20" />
+  </g>
+  <g clip-path="url(#x-backslash)">
+    <rect fill="#FFFFFF" height="200" width="200" x="20" y="20" />
+  </g>
+</svg>

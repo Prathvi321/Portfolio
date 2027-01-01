@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import '../contact-wide.css';
 
 const Contact = () => {
   const [success, setSuccess] = useState(false);
@@ -55,132 +56,183 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-24 px-4 bg-gray-50 text-gray-900 min-h-screen flex flex-col items-center">
-      <div className="container mx-auto max-w-4xl bg-white p-10 rounded-3xl shadow-xl border border-blue-300 animate-fade-in-up w-full">
-        <h2 className="text-4xl font-extrabold text-center text-blue-600 mb-8">Let's Connect & Collaborate</h2>
-        <p className="text-center text-gray-600 mb-10">
-          I'm always open to discussing opportunities or just chatting tech. Reach out below!
-        </p>
-
-        {/* Netlify Forms integration - add netlify attribute and hidden form-name field */}
-        <form
-          name="contact"
-          method="POST"
-          data-netlify="true"
-          data-netlify-honeypot="bot-field"
-          onSubmit={handleSubmit}
-          className="grid grid-cols-1 md:grid-cols-2 gap-8"
-        >
-          {/* Hidden fields for Netlify */}
-          <input type="hidden" name="form-name" value="contact" />
-          <p className="hidden">
-            <label>
-              Don't fill this out if you're human: <input name="bot-field" />
-            </label>
+    <section id="contact" className="py-24 px-4 sm:px-8 lg:px-12 bg-transparent text-slate-100 min-h-screen flex flex-col items-center">
+      <div className="w-full max-w-[1600px] mx-auto">
+        <div className="contact-wide w-full max-w-none animate-fade-in-up">
+          <h2>Let's Connect &amp; Collaborate</h2>
+          <p>
+            I'm always open to discussing opportunities or just chatting tech. Reach out below!
           </p>
 
-          <div className="space-y-6 flex flex-col justify-between">
-            <div>
-              <label htmlFor="name" className="block mb-1 font-semibold text-gray-700">Name</label>
-              <input
-                type="text"
-                id="name"
-                name="name"
-                required
-                className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
-              />
-            </div>
-            <div>
-              <label htmlFor="email" className="block mb-1 font-semibold text-gray-700">Email</label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                required
-                className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
-              />
-            </div>
-            <div>
-              <label htmlFor="phone" className="block mb-1 font-semibold text-gray-700">Phone</label>
-              <input
-                type="tel"
-                id="phone"
-                name="phone"
-                required
-                className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
-              />
-            </div>
-          </div>
+          <form
+            name="contact"
+            method="POST"
+            data-netlify="true"
+            data-netlify-honeypot="bot-field"
+            onSubmit={handleSubmit}
+          >
+            <input type="hidden" name="form-name" value="contact" />
+            <p className="hidden" hidden>
+              <label>
+                Leave this field empty. <input name="bot-field" tabIndex="-1" autoComplete="off" />
+              </label>
+            </p>
 
-          <div className="space-y-6 flex flex-col">
-            <div className="flex-grow flex flex-col">
-              <label htmlFor="message" className="block mb-1 font-semibold text-gray-700">Message</label>
-              <textarea
-                id="message"
-                name="message"
-                required
-                className="w-full h-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none resize-none min-h-[150px]"
-              ></textarea>
+            <div>
+              <div>
+                <label htmlFor="name">Name</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  autoComplete="name"
+                  placeholder="Your full name"
+                  required
+                />
+              </div>
+              <div>
+                <label htmlFor="email">Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  autoComplete="email"
+                  placeholder="you@example.com"
+                  required
+                />
+              </div>
+              <div>
+                <label htmlFor="phone">Phone</label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  autoComplete="tel"
+                  placeholder="Your phone number"
+                  required
+                />
+              </div>
             </div>
-            <div className="pt-2">
-              <button
-                type="submit"
-                className="w-full bg-blue-600 text-white font-semibold py-3 rounded-lg hover:bg-blue-700 transition duration-300"
-              >
-                Submit
-              </button>
-              {success && (
-                <div className="text-green-600 text-center font-semibold mt-4">
-                  Message sent successfully!
-                </div>
-              )}
+
+            <div>
+              <div>
+                <label htmlFor="message">Message</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="4"
+                  placeholder="What would you like to discuss?"
+                  required
+                ></textarea>
+              </div>
+              <div>
+                <button type="submit">Send message</button>
+                {success && (
+                  <div className="text-emerald-400 text-center font-semibold mt-4">
+                    Message sent successfully!
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
-        </form>
+          </form>
+        </div>
       </div>
 
       <div className="mt-16 text-center w-full">
-        <h3 className="text-3xl font-bold text-gray-900 mb-8">Find Me On:</h3>
-        <div className="flex justify-center space-x-8">
-          <a href="https://www.linkedin.com/in/prathvi-singh-thakur-bba493333/" target="_blank"
+        <h3 className="text-3xl font-bold text-white mb-8">My Socials</h3>
+        <div className="flex flex-wrap justify-center items-center gap-6 sm:gap-8">
+          {/* LinkedIn */}
+          <a
+            href="https://www.linkedin.com/in/prathvi-singh-thakur-bba493333/"
+            target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-700 hover:text-blue-600 transition-colors duration-300 transform hover:scale-110">
-            <svg className="w-12 h-12" fill="currentColor" viewBox="0 0 24 24">
-              <path
-                d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.98v16h4.98v-8.798c0-3.245 3.102-3.528 3.102 0v8.798h4.98v-10.13c0-6.177-7.007-5.938-8.082-2.99z" />
-            </svg>
+            aria-label="LinkedIn"
+            title="LinkedIn"
+            className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white/[0.06] border border-white/15 hover:border-[#0077B7]/70 hover:bg-white/[0.12] transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 backdrop-blur-md"
+          >
+            <img src="/assets/socials/linkedin.svg" alt="LinkedIn" className="w-8 h-8 object-contain" />
           </a>
-          <a href="https://github.com/Prathvi321" target="_blank" rel="noopener noreferrer"
-            className="text-gray-700 hover:text-blue-600 transition-colors duration-300 transform hover:scale-110">
-            <svg className="w-12 h-12" fill="currentColor" viewBox="0 0 24 24">
-              <path fillRule="evenodd"
-                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.499.09.679-.217.679-.481 0-.237-.008-.865-.013-1.703-2.782.602-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.618.069-.606.069-.606 1.003.07 1.531 1.032 1.531 1.032.892 1.529 2.341 1.089 2.91.835.09-.647.35-1.089.636-1.338-2.22-.253-4.555-1.113-4.555-4.953 0-1.096.39-1.988 1.029-2.688-.103-.253-.446-1.272.097-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.099 2.651.64.7 1.028 1.592 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.579.688.481C21.137 20.281 24 16.527 24 12.017 24 6.484 19.522 2 14 2H12z"
-                clipRule="evenodd" />
-            </svg>
-          </a>
-          <a href="https://leetcode.com/u/Prathvi321/" target="_blank" rel="noopener noreferrer"
-            className="group text-gray-700 transition-transform duration-300 transform hover:scale-110">
-            <img
-              src="https://upload.wikimedia.org/wikipedia/commons/1/19/LeetCode_logo_black.png"
-              alt="LeetCode Logo"
-              className="w-12 h-12 object-contain grayscale group-hover:grayscale-0 transition-all duration-300"
-            />
-          </a>
-          <a href="https://www.instagram.com/prathvithakur21?igsh=NW9tZGw3ZW9jNnZi" target="_blank"
+
+          {/* GitHub */}
+          <a
+            href="https://github.com/Prathvi321"
+            target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-700 hover:text-blue-600 transition-colors duration-300 transform hover:scale-110">
-            <svg className="w-12 h-12" fill="currentColor" viewBox="0 0 24 24">
-              <path
-                d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5A4.25 4.25 0 0 0 20.5 16.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5zm4.25 3.25a5.25 5.25 0 1 1 0 10.5 5.25 5.25 0 0 1 0-10.5zm0 1.5a3.75 3.75 0 1 0 0 7.5 3.75 3.75 0 0 0 0-7.5zm5.13.62a1.13 1.13 0 1 1-2.26 0 1.13 1.13 0 0 1 2.26 0z" />
-            </svg>
+            aria-label="GitHub"
+            title="GitHub"
+            className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white/[0.06] border border-white/15 hover:border-white/40 hover:bg-white/[0.12] transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 backdrop-blur-md"
+          >
+            <img src="/assets/socials/github.svg" alt="GitHub" className="w-8 h-8 object-contain" />
           </a>
-          <a href="tel:+918962685091"
-            className="text-gray-700 hover:text-blue-600 transition-colors duration-300 transform hover:scale-110"
-            title="Call Me">
-            <svg className="w-12 h-12" fill="currentColor" viewBox="0 0 24 24">
-              <path
-                d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1v3.5a1 1 0 01-1 1C10.07 22 2 13.93 2 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.2 2.2z" />
-            </svg>
+
+          {/* Hugging Face */}
+          <a
+            href="https://huggingface.co/Prathvi892"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Hugging Face"
+            title="Hugging Face"
+            className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white/[0.06] border border-white/15 hover:border-[#FFD21E]/70 hover:bg-white/[0.12] transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 backdrop-blur-md"
+          >
+            <img src="/assets/socials/huggingface.svg" alt="Hugging Face" className="w-8 h-8 object-contain" />
+          </a>
+
+          {/* LeetCode */}
+          <a
+            href="https://leetcode.com/u/Prathvi321/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LeetCode"
+            title="LeetCode"
+            className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white/[0.06] border border-white/15 hover:border-[#FFA116]/70 hover:bg-white/[0.12] transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 backdrop-blur-md"
+          >
+            <img src="/assets/socials/leetcode.svg" alt="LeetCode" className="w-8 h-8 object-contain" />
+          </a>
+
+          {/* Instagram */}
+          <a
+            href="https://www.instagram.com/prathvithakur21?igsh=NW9tZGw3ZW9jNnZi"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            title="Instagram"
+            className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white/[0.06] border border-white/15 hover:border-[#DE5F4B]/70 hover:bg-white/[0.12] transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 backdrop-blur-md"
+          >
+            <img src="/assets/socials/instagram.svg" alt="Instagram" className="w-8 h-8 object-contain" />
+          </a>
+
+          {/* X */}
+          <a
+            href="https://x.com/PrathviThakur21"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="X"
+            title="X"
+            className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white/[0.06] border border-white/15 hover:border-white/40 hover:bg-white/[0.12] transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 backdrop-blur-md"
+          >
+            <img src="/assets/socials/x.svg" alt="X" className="w-8 h-8 object-contain" />
+          </a>
+
+          {/* Reddit */}
+          <a
+            href="https://www.reddit.com/user/Antique_Charge_3027/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Reddit"
+            title="Reddit"
+            className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white/[0.06] border border-white/15 hover:border-[#FF4500]/70 hover:bg-white/[0.12] transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 backdrop-blur-md"
+          >
+            <img src="/assets/socials/reddit.svg" alt="Reddit" className="w-8 h-8 object-contain" />
+          </a>
+
+          {/* Phone */}
+          <a
+            href="tel:+918962685091"
+            aria-label="Call Me"
+            title="Call Me"
+            className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white/[0.06] border border-white/15 hover:border-[#22C55E]/70 hover:bg-white/[0.12] transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 backdrop-blur-md"
+          >
+            <img src="/assets/socials/call.svg" alt="Call Me" className="w-8 h-8 object-contain" />
           </a>
         </div>
       </div>

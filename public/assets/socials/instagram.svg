@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img">
+  <title>Instagram</title>
+  <defs>
+    <linearGradient id="instagram-spectrum" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#ffdf00"/>
+      <stop offset=".25" stop-color="#fb9218"/>
+      <stop offset=".5" stop-color="#f34635"/>
+      <stop offset=".75" stop-color="#be3283"/>
+      <stop offset="1" stop-color="#8820d2"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#instagram-spectrum)" fill-rule="evenodd">
+    <path d="M21.5 4h21A17.5 17.5 0 0 1 60 21.5v21A17.5 17.5 0 0 1 42.5 60h-21A17.5 17.5 0 0 1 4 42.5v-21A17.5 17.5 0 0 1 21.5 4Zm0 5.25A12.25 12.25 0 0 0 9.25 21.5v21A12.25 12.25 0 0 0 21.5 54.75h21A12.25 12.25 0 0 0 54.75 42.5v-21A12.25 12.25 0 0 0 42.5 9.25Z"/>
+    <path d="M46 32a14 14 0 1 1-28 0 14 14 0 1 1 28 0Zm-5.25 0a8.75 8.75 0 1 0-17.5 0 8.75 8.75 0 1 0 17.5 0Z"/>
+    <circle cx="47.05" cy="16.95" r="1.9"/>
+  </g>
+</svg>

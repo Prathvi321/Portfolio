@@ -1,0 +1,324 @@
+/*
+  Portfolio project dialog · load after Tailwind.
+  Add project-modal-body to the existing flex-1 overflow-y-auto element.
+  Leave the carousel, both column wrappers and their children in their current order.
+  The four note icons correspond to the four sections in the supplied markup.
+*/
+.project-modal-body {
+  --pm-ink: #f8fafc;
+  --pm-body: #cbd5e1;
+  --pm-blue: #3b82f6;
+  container: project-body / inline-size;
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+
+/* Only the two column wrappers disappear from the layout. Their children
+   become grid items, so the notes can span both columns. */
+.project-modal-body > .grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "media" "intro" "links" "stack" "notes";
+  gap: 1.3rem;
+  align-items: start;
+}
+.project-modal-body > .grid > div {
+  display: contents;
+  position: static;
+}
+.project-modal-body > .grid > .space-y-5 > div {
+  margin: 0;
+  min-width: 0;
+}
+
+/* Keep the original 16:9 media and everything inside it unchanged. */
+.project-modal-body > .grid > div:first-child > div:first-child {
+  grid-area: media;
+  align-self: center;
+}
+.project-modal-body > .grid > div:first-child > div:nth-child(2) {
+  grid-area: intro;
+  border: 0;
+  padding: 0;
+}
+.project-modal-body .border-b > div:first-child { margin: 0 0 .75rem; }
+.project-modal-body .border-b > div:first-child > span {
+  display: inline-flex;
+  align-items: center;
+  gap: .48rem;
+  padding: 0;
+  color: var(--pm-blue);
+  background: none;
+  font-size: .75rem;
+  line-height: 1.5;
+  letter-spacing: .09em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.project-modal-body .border-b > div:first-child > span::before {
+  content: "";
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.project-modal-body .border-b > h2 {
+  color: var(--pm-ink);
+  font-weight: 800;
+  font-size: clamp(1.65rem, 3.05cqi, 2.2rem);
+  line-height: 1.14;
+  letter-spacing: -.04em;
+  margin: 0;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.project-modal-body .border-b > p {
+  font-size: 1rem;
+  line-height: 1.58;
+  margin: .8rem 0 0;
+  color: var(--pm-body);
+  overflow-wrap: anywhere;
+}
+
+/* Flatten the former sticky sidebar. */
+.project-modal-body > .grid > div:last-child > div {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.project-modal-body > .grid > div:last-child > div:first-child {
+  grid-area: links;
+  align-self: end;
+}
+.project-modal-body > .grid > div:last-child > div:last-child {
+  grid-area: stack;
+  align-self: center;
+}
+.project-modal-body > .grid > div:last-child h3 {
+  color: #94a3b8;
+  font-size: .75rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0 0 .66rem;
+  text-transform: uppercase;
+  letter-spacing: .085em;
+}
+.project-modal-body > .grid > div:last-child > div:first-child h3 {
+  /* Keep the Project Links heading accessible without a second visible label. */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.project-modal-body > .grid > div:last-child > div:first-child > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .72rem;
+}
+.project-modal-body > .grid > div:last-child a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  width: auto;
+  min-height: 2.95rem;
+  margin: 0;
+  padding: .7rem .68rem;
+  border: 1px solid var(--pm-blue);
+  border-radius: .72rem;
+  gap: .42rem;
+  font-size: .875rem;
+  font-weight: 650;
+  line-height: 1.35;
+  text-decoration: none;
+  color: #fff;
+  background: var(--pm-blue);
+  box-shadow: 0 3px 8px #235ef41a;
+  transition: background-color .16s, border-color .16s, box-shadow .16s;
+}
+.project-modal-body > .grid > div:last-child a > span {
+  flex: 0 1 auto;
+  white-space: normal;
+  overflow: visible;
+}
+.project-modal-body > .grid > div:last-child a > svg:last-child { width: .9rem; height: .9rem; }
+.project-modal-body > .grid > div:last-child a:hover { background: #124bdd; border-color: #124bdd; }
+.project-modal-body > .grid > div:last-child a + a {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: var(--pm-ink);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+.project-modal-body > .grid > div:last-child a + a:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.28); }
+.project-modal-body > .grid > div:last-child a:focus-visible { outline: 3px solid #639aff; outline-offset: 3px; }
+.project-modal-body > .grid > div:last-child > div:last-child > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .46rem;
+}
+.project-modal-body > .grid > div:last-child > div:last-child span {
+  padding: .36rem .5rem;
+  font-size: .8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #e2e8f0;
+  border-radius: .52rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: none;
+}
+
+/* The four existing notes get the entire width of the modal. */
+.project-modal-body > .grid > div:first-child > .grid {
+  grid-area: notes;
+  align-items: stretch;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  font-size: .95rem;
+  line-height: 1.6;
+  color: var(--pm-body);
+}
+.project-modal-body > .grid > div:first-child > .grid > div {
+  --pm-color: #60a5fa;
+  --pm-tint: rgba(59, 130, 246, 0.16);
+  --pm-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='m2 7 10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5'/%3E%3C/svg%3E");
+  padding: clamp(1rem, 1.85cqi, 1.35rem);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: .95rem;
+  overflow-wrap: anywhere;
+}
+.project-modal-body > .grid > div:first-child > .grid > div:nth-child(2) {
+  --pm-color: #a78bfa;
+  --pm-tint: rgba(139, 92, 246, 0.16);
+  --pm-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round'%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Ccircle cx='18' cy='6' r='3'/%3E%3Cpath d='M6 3v12m12-6c0 5-6 6-9 8'/%3E%3C/svg%3E");
+}
+.project-modal-body > .grid > div:first-child > .grid > div:nth-child(3) {
+  --pm-color: #34d399;
+  --pm-tint: rgba(16, 185, 129, 0.16);
+  --pm-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 17h6M10 20h4m-3 2h2M9 17c0-3-4-4-4-9a7 7 0 0 1 14 0c0 5-4 6-4 9M9 8.5c0-1.6 1.4-3 3-3'/%3E%3C/svg%3E");
+}
+.project-modal-body > .grid > div:first-child > .grid > div:nth-child(4) {
+  --pm-color: #fb7185;
+  --pm-tint: rgba(244, 63, 94, 0.16);
+  --pm-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='m7.7 12 3 3 5.8-6'/%3E%3C/svg%3E");
+}
+.project-modal-body .grid > div > .grid h4 {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  margin: 0 0 .68rem;
+  color: var(--pm-ink);
+  font-size: 1.07rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -.017em;
+}
+.project-modal-body .grid > div > .grid h4 > span:first-child {
+  display: grid;
+  place-items: center;
+  background: var(--pm-tint);
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: .62rem;
+}
+.project-modal-body .grid > div > .grid h4 > span:first-child::before {
+  content: "";
+  width: 1.16rem;
+  height: 1.16rem;
+  background: var(--pm-color);
+  mask: var(--pm-icon) center / contain no-repeat;
+}
+.project-modal-body .grid > div > .grid p { margin: 0; }
+
+/* Respond to the dialog's width, even when the page behind it is wider. */
+@container project-body (min-width: 40rem) {
+  .project-modal-body > .grid > div:first-child > .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container project-body (min-width: 56rem) {
+  .project-modal-body > .grid {
+    grid-template-columns: minmax(0, 1.52fr) minmax(23rem, 1fr);
+    grid-template-areas:
+      "media intro"
+      "media stack"
+      "media links"
+      "notes notes";
+    gap: 1.2rem clamp(1.55rem, 3cqi, 2.4rem);
+  }
+  .project-modal-body > .grid > div:first-child > .grid {
+    margin-top: .5rem;
+  }
+  .project-modal-body .border-b > div:first-child { padding-right: 2.2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-modal-body > .grid > div:last-child a { transition: none; }
+}
+
+/* Compact Datasets dropdown in the links row */
+.project-modal-body .pm-dropdown-wrap {
+  position: relative;
+  flex: 1 1 auto;
+}
+.project-modal-body .pm-dropdown-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 2.95rem;
+  padding: .7rem .75rem;
+  gap: .42rem;
+  font-size: .875rem;
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--pm-ink);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: .72rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: background-color .16s, border-color .16s;
+}
+.project-modal-body .pm-dropdown-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+.project-modal-body .pm-dropdown-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + .45rem);
+  z-index: 40;
+  min-width: 17.5rem;
+  padding: .4rem;
+  background: #0c1220;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: .85rem;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+}
+.project-modal-body > .grid > div:last-child .pm-dropdown-menu a {
+  justify-content: flex-start;
+  min-height: 2.4rem;
+  padding: .5rem .65rem;
+  border: 0;
+  border-radius: .55rem;
+  background: transparent;
+  color: var(--pm-ink);
+  box-shadow: none;
+  font-size: .825rem;
+  font-weight: 600;
+}
+.project-modal-body > .grid > div:last-child .pm-dropdown-menu a:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
